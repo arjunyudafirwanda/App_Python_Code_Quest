@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta
+      name="description"
+      content="Python Code Quest — game edukasi interaktif untuk belajar dasar pemrograman Python melalui 20 misi coding challenge."
+    />
+    <meta name="author" content="Arjun Yuda Firwanda" />
+    <title>Python Code Quest | Learn, Build, Debug</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/missions.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <a
+          class="brand"
+          href="#"
+          aria-label="Python Code Quest beranda"
+          id="brandHome"
+        >
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" />
+          <span class="brand-copy"
+            ><strong>PYTHON <em>CODE QUEST</em></strong
+            ><small>LEARN · BUILD · DEBUG</small></span
+          >
+        </a>
+        <div class="topbar-actions">
+          <div class="player-chip" id="playerChip" hidden>
+            <span class="avatar-dot">P</span
+            ><span id="playerChipName">Pemain</span>
+          </div>
+          <button
+            class="icon-button theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Aktifkan mode terang"
+            title="Aktifkan mode terang"
+            aria-pressed="false"
+          >
+            <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true"
+              >☼</span
+            ><span class="theme-toggle-label" id="themeLabel">Light mode</span>
+          </button>
+          <button class="text-button" id="logoutBtn" type="button" hidden>
+            Ganti Pemain <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- LOGIN -->
+        <section class="screen login-screen" id="loginScreen">
+          <div class="login-copy">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span> YOUR FIRST LINE STARTS HERE
+            </div>
+            <h1>
+              Jadilah <span>Python Builder.</span><br />Taklukkan setiap bug.
+            </h1>
+            <p class="hero-description">
+              Belajar Python lewat misi interaktif. Susun kode, tebak hasil
+              eksekusi, temukan bug, dan bangun logika pemrogramanmu selangkah
+              demi selangkah.
+            </p>
+            <div class="hero-pills">
+              <span>⌘ 20 Coding Missions</span><span>◈ 5 Learning Zones</span
+              ><span>⚡ Beginner Friendly</span>
+            </div>
+            <div class="mini-terminal" aria-label="Contoh kode Python">
+              <div class="terminal-top">
+                <span></span><span></span><span></span
+                ><small>hello_world.py</small>
+              </div>
+              <pre><span class="code-purple">print</span>(<span class="code-green">"Hello, Future Coder!"</span>)
+<span class="code-comment"># Your journey begins now.</span></pre>
+              <div class="terminal-output">
+                <span>▶</span> Hello, Future Coder!
+              </div>
+            </div>
+          </div>
+          <div class="login-panel panel">
+            <div class="panel-icon">{ }</div>
+            <p class="section-kicker">CREATE YOUR PLAYER ID</p>
+            <h2>Siap mulai coding?</h2>
+            <p class="muted">
+              Masukkan identitas pemain untuk menyimpan progres belajarmu.
+            </p>
+            <form id="loginForm" novalidate>
+              <label for="playerName">Nama pemain</label>
+              <input
+                id="playerName"
+                name="playerName"
+                type="text"
+                maxlength="24"
+                placeholder="Contoh: Naya"
+                autocomplete="given-name"
+                required
+              />
+              <label for="playerAge">Usia</label>
+              <select id="playerAge" name="playerAge" required>
+                <option value="">Pilih usia</option>
+                <option value="13">13 tahun</option>
+                <option value="14">14 tahun</option>
+                <option value="15">15 tahun</option>
+                <option value="16">16 tahun</option>
+              </select>
+              <p class="grade-hint" id="gradeHint">
+                Usia 13–16 tahun · jenjang SMP
+              </p>
+              <button class="primary-button full-button" type="submit">
+                Mulai Petualangan <span>→</span>
+              </button>
+              <p class="form-note" id="loginError" role="alert"></p>
+            </form>
+            <div class="privacy-note">
+              <span>▣</span> Progres disimpan di perangkat ini. Tidak perlu
+              membuat akun online.
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="screen dashboard-screen" id="dashboardScreen" hidden>
+          <div class="dashboard-hero">
+            <div>
+              <div class="eyebrow">
+                <span class="pulse-dot"></span> CODER CONTROL ROOM
+              </div>
+              <h1>Welcome back, <span id="welcomeName">Coder</span>!</h1>
+              <p class="hero-description">
+                Setiap baris kode membawamu lebih dekat menjadi problem solver.
+              </p>
+            </div>
+            <div class="hero-level">
+              <div class="level-orbit">Py</div>
+              <div>
+                <span>YOUR LEVEL</span
+                ><strong id="playerGrade">SMP · KELAS VIII</strong
+                ><small id="playerAgeLabel">14 tahun</small>
+              </div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon purple">✦</span>
+              <div>
+                <small>TOTAL SCORE</small><strong id="scoreStat">0</strong
+                ><em>points</em>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon blue">▣</span>
+              <div>
+                <small>MISSIONS DONE</small
+                ><strong id="completedStat">0/20</strong><em>missions</em>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon green">◈</span>
+              <div>
+                <small>COMPLETION</small><strong id="progressStat">0%</strong
+                ><em>overall progress</em>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon orange">⚡</span>
+              <div>
+                <small>BEST STREAK</small><strong id="streakStat">0</strong
+                ><em>first-try wins</em>
+              </div>
+            </article>
+          </div>
+          <div class="map-heading">
+            <div>
+              <p class="section-kicker">MISSION SELECT</p>
+              <h2>Learning zones<span class="heading-period">.</span></h2>
+              <p class="muted">
+                Selesaikan misi secara berurutan untuk membuka tantangan
+                berikutnya.
+              </p>
+            </div>
+            <div class="map-progress">
+              <div class="progress-caption">
+                <span>OVERALL PROGRESS</span
+                ><strong id="mapProgressText">0%</strong>
+              </div>
+              <div class="progress-track">
+                <span id="mapProgressBar"></span>
+              </div>
+            </div>
+          </div>
+          <div class="zones-grid" id="zonesGrid"></div>
+          <div class="dashboard-footer">
+            <span>PYTHON CODE QUEST <b>v1.0</b></span
+            ><span>Keep experimenting. Every bug is a lesson.</span>
+          </div>
+        </section>
+
+        <!-- MISSION -->
+        <section class="screen mission-screen" id="missionScreen" hidden>
+          <div class="mission-topline">
+            <button class="back-button" id="backToMap" type="button">
+              ← <span>Mission Map</span>
+            </button>
+            <div class="mission-counter" id="missionCounter">
+              MISSION 01 / 20
+            </div>
+            <div class="mission-progress-mini">
+              <span id="missionProgressMini"></span>
+            </div>
+          </div>
+          <div class="mission-layout">
+            <section class="mission-main panel">
+              <div class="mission-tags">
+                <span class="zone-tag" id="missionZone">PYTHON FOUNDATIONS</span
+                ><span class="type-tag" id="missionType">CODE BUILDER</span>
+              </div>
+              <div class="mission-heading">
+                <div>
+                  <p class="section-kicker" id="missionSkill">BASIC OUTPUT</p>
+                  <h1 id="missionTitle">Your first print()</h1>
+                </div>
+                <div class="mission-number" id="missionNumber">01</div>
+              </div>
+              <p class="mission-story" id="missionStory"></p>
+              <div class="task-box">
+                <div class="task-label">
+                  <span class="task-label-icon">⌁</span> YOUR CHALLENGE
+                </div>
+                <p id="missionTask"></p>
+              </div>
+              <div id="challengeArea"></div>
+              <div
+                class="feedback-box"
+                id="feedbackBox"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+              <div class="checkpoint-box" id="checkpointBox" hidden></div>
+              <div class="mission-actions">
+                <button
+                  class="primary-button"
+                  id="checkAnswerBtn"
+                  type="button"
+                >
+                  Run & Check Code <span>▶</span></button
+                ><button
+                  class="secondary-button"
+                  id="resetCodeBtn"
+                  type="button"
+                >
+                  Reset</button
+                ><button
+                  class="secondary-button next-button"
+                  id="nextMissionBtn"
+                  type="button"
+                  hidden
+                >
+                  Next Mission →
+                </button>
+              </div>
+              <p class="attempt-note" id="attemptNote">
+                Tip: baca instruksi, lalu uji jawabanmu. Kamu boleh mencoba
+                kembali.
+              </p>
+            </section>
+            <aside class="mission-sidebar">
+              <div class="sidebar-card panel">
+                <div class="sidebar-title"><span>◉</span> CODER STATUS</div>
+                <div class="sidebar-score">
+                  <strong id="missionScore">0</strong><small>POINTS</small>
+                </div>
+                <div class="sidebar-row">
+                  <span>Completed</span
+                  ><strong id="sidebarCompleted">0 / 20</strong>
+                </div>
+                <div class="sidebar-row">
+                  <span>Current streak</span
+                  ><strong id="sidebarStreak">0 ⚡</strong>
+                </div>
+                <div class="sidebar-row">
+                  <span>Attempts</span><strong id="sidebarAttempts">0</strong>
+                </div>
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-title"><span>⌘</span> QUICK TIP</div>
+                <p id="missionHint" class="quick-tip">
+                  Ingat, Python membaca kode dari atas ke bawah.
+                </p>
+              </div>
+              <div class="sidebar-card quote-card">
+                <span>“</span>
+                <p>First, solve the problem. Then, write the code.</p>
+                <small>— John Johnson</small>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <span>Copyright © 2026 Arjun Yuda Firwanda. All rights reserved.</span
+        ><span>Python Code Quest · Built for curious minds <b>♥</b></span>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
